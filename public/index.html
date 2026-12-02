@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airport Live Map</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb547' d='M16 2c1.2 0 1.8 1.4 1.8 3v7l11.2 6.5V21l-11.2-3.5-.2 7.5 3.4 2.6v1.9l-5-1.3-5 1.3v-1.9l3.4-2.6-.2-7.5L3 21v-2.5L14.2 12V5c0-1.6.6-3 1.8-3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="base-dark">
+  <div id="app">
+    <main id="mapwrap">
+      <div id="map"></div>
+
+      <header id="topbar">
+        <div class="ap-id">
+          <div class="ap-codes"><span id="apIcao">----</span><span id="apIata"></span></div>
+          <div class="ap-name" id="apName">Loading airport…</div>
+        </div>
+        <form id="search" autocomplete="off">
+          <input id="searchInput" type="text" maxlength="4" placeholder="ICAO / IATA" spellcheck="false" aria-label="Airport code">
+          <button type="submit" aria-label="Go">Go</button>
+        </form>
+        <div id="presets"></div>
+      </header>
+
+      <div id="status" class="status idle"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+
+      <div id="mapctl">
+        <div class="seg" id="baseSeg" role="group" aria-label="Base map">
+          <button data-base="dark" class="on">Dark</button>
+          <button data-base="sat">Satellite</button>
+          <button data-base="streets">Streets</button>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="tLabels" checked> Labels</label>
+          <label><input type="checkbox" id="tTrails" checked> Trails</label>
+          <label><input type="checkbox" id="tVehicles" checked> Ground vehicles</label>
+          <label><input type="checkbox" id="tRings" checked> Range rings</label>
+          <label><input type="checkbox" id="tLayout" checked> Airport layout</label>
+          <label class="radius">Radius
+            <select id="radius">
+              <option value="10">10 nm</option>
+              <option value="25">25 nm</option>
+              <option value="40" selected>40 nm</option>
+              <option value="75">75 nm</option>
+              <option value="150">150 nm</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="legend">
+        <span><i class="sw arr"></i>Arriving</span>
+        <span><i class="sw dep"></i>Departing</span>
+        <span><i class="sw over"></i>Overflight</span>
+        <span><i class="sw ground"></i>On ground</span>
+        <span><i class="sw vehicle"></i>Vehicle</span>
+      </div>
+
+      <div id="loading" hidden>
+        <div class="spinner"></div>
+        <div id="loadingText">Loading…</div>
+      </div>
+    </main>
+
+    <aside id="side">
+      <section id="detail" hidden></section>
+
+      <section id="board">
+        <div class="stats" id="stats"></div>
+        <nav class="tabs" id="tabs">
+          <button data-f="all" class="on">All <b></b></button>
+          <button data-f="arr">Arrivals <b></b></button>
+          <button data-f="dep">Departures <b></b></button>
+          <button data-f="ground">Ground <b></b></button>
+          <button data-f="over">Overflights <b></b></button>
+        </nav>
+        <div class="listhead">
+          <span>Flight</span><span>Route</span><span class="r">Alt</span><span class="r">Spd</span><span class="r">Dist</span>
+        </div>
+        <ol id="list"></ol>
+      </section>
+
+      <footer id="credits">
+        Live ADS-B from <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (fallback adsb.fi / OpenSky).
+        Airport layout © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+        Routes from the adsb.lol route database and may be inaccurate. Not for operational use.
+      </footer>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
